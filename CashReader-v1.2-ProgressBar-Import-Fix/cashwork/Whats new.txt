@@ -1,4 +1,0 @@
-Version 1.2
-- Fixed release notes display in the update dialog.
-- Added download percentage progress for app updates.
-- Fixed individual banknote amount announcements when Calculate Total with All Notes is enabled.
