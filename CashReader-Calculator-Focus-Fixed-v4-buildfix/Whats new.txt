@@ -1,1 +1,0 @@
-Added in-app updates, WhatsApp bug reports with device details, and cumulative note totals with Urdu/English speech.
