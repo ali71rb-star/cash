@@ -1,0 +1,3 @@
+Version 1.1
+- Added downloadable Cash Reader MP3 tutorial in the app's private storage with playback controls.
+- Updated release version code to 19.
