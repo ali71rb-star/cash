@@ -1,0 +1,4 @@
+Cash Reader 1.4
+- Restored Copy in the Error Log panel.
+- Added automatic front/reverse side switching using two high-score observations within 500 ms, then rescans on the next camera frame.
+- Reduced duplicate work when evaluating front and reverse templates from the same camera frame.
