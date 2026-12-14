@@ -1,2 +1,0 @@
-versionCode=22
-versionName=1.4
