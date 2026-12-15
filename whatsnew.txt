@@ -1,4 +1,0 @@
-Cash Reader 1.3
-- Improved Pakistani banknote recognition using the supplied front and reverse-side note samples together with the existing OCR and colour recognition.
-- Added cumulative note calculation with spoken totals and a Clear All Calculated Notes button.
-- Corrected the Contact Us WhatsApp number.
