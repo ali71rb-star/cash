@@ -742,9 +742,12 @@ class MainActivity : ComponentActivity() {
         }
 
         val now = SystemClock.elapsedRealtime()
-        // Reverse-face text may be missed intermittently by OCR. Do not let one
-        // text-free frame immediately flip the scanner back to the front face.
-        if (lastReverseFaceTextAt != 0L && now - lastReverseFaceTextAt < 1800L) {
+        // Reverse-face text may be missed intermittently by OCR, especially on
+        // Xiaomi/Redmi frames. Keep reverse mode active across short OCR gaps so
+        // a single false front-serial/template frame cannot flip the same note
+        // back to front mode. A fresh front face is still accepted once this
+        // short protection window expires and front-specific evidence repeats.
+        if (lastReverseFaceTextAt != 0L && now - lastReverseFaceTextAt < 6000L) {
             pendingFrontSideAmount = null
             pendingFrontSideFrames = 0
             pendingFrontSideAt = 0L
