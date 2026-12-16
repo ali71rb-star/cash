@@ -35,7 +35,7 @@ class AboutActivity : ComponentActivity() {
             "(Rs 10, 20, 50, 100, 500, 1000 and 5000), new and old designs.\n\n" +
             "Hold a note in front of the camera. The app announces the amount aloud and also shows " +
             "it on the screen together with a picture of the note.\n\n" +
-            "A short beep sounds every 5 seconds while the app is scanning.\n\n" +
+            "A short beep sounds every 5 seconds while a banknote is being scanned.\n\n" +
             "If something does not work, tick Error Log below, scan again, then use Copy or Share to send the log to the developer."
 
         val check = findViewById<CheckBox>(R.id.errorLogCheck)

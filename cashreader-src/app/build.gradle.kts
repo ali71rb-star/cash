@@ -9,10 +9,6 @@ android {
             dimension = "recognition"
             // Bundled OCR remains the default for phones without Google Play Services.
         }
-        create("googlePlayServices") {
-            dimension = "recognition"
-            // Uses the unbundled Latin OCR module delivered and updated by Google Play Services.
-        }
     }
     defaultConfig {
         applicationId = "com.abrothers.cashreader"
@@ -61,6 +57,5 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.3.4")
     implementation("androidx.camera:camera-view:1.3.4")
 
-    add("universalImplementation", "com.google.mlkit:text-recognition:16.0.1")
-    add("googlePlayServicesImplementation", "com.google.android.gms:play-services-mlkit-text-recognition:19.0.2")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 }

@@ -313,7 +313,7 @@ class MainActivity : ComponentActivity() {
                 lastTemplateAt = 0L
                 exposureLowered = false; overCount = 0; fbCount = 0
                 memThousand = 0L; memFive = 0L; memOne = 0L; memHundred = 0L; memTen = 0L; memTwenty = 0L
-                beeper.start()
+                // The beep is started when a banknote is actually confirmed in view.
                 val actualResolution = try { analysis.resolutionInfo?.resolution } catch (_: Throwable) { null }
                 if (actualResolution != null) {
                     analysisWidth = actualResolution.width
@@ -1148,6 +1148,15 @@ class MainActivity : ComponentActivity() {
             if (!noteInView && (strongBanknoteEvidence || notePresenceFrames >= 2)) {
                 noteInView = true
                 statusText.text = "Scanning…"
+                // Re-meter focus and exposure on the banknote as soon as it is
+                // confirmed. The camera-start focus lock may have targeted the
+                // background before the user placed the note in view.
+                runOnUiThread {
+                    if (noteInView && previewView.width > 0 && previewView.height > 0) {
+                        focusAt(previewView.width / 2f, previewView.height / 2f)
+                    }
+                }
+                beeper.start() // Immediate feedback, then repeat while the note is being scanned.
                 ErrorLog.info(this, "Scan state", "banknote detected; scanning resumed")
             }
         } else if (tilt == null) {
@@ -1169,6 +1178,7 @@ class MainActivity : ComponentActivity() {
                     removedReverseAmountAt = SystemClock.elapsedRealtime()
                 }
                 noteInView = false
+                beeper.stop()
                 clearNoteRecognitionState()
                 notePresenceFrames = 0
                 noteAbsenceFrames = 0
@@ -1465,7 +1475,8 @@ class MainActivity : ComponentActivity() {
             resultCard.visibility = View.VISIBLE
             ErrorLog.info(
                 this, "Announce",
-                "amount=$amount source=$source calculator=$calculatorEnabled tts=${settings.ttsDefault} " +
+                "amount=$amount source=$source calculator=$calculatorEnabled requestedTts=${settings.ttsDefault} " +
+                    "voiceRoute=${if (settings.ttsDefault) "android-tts" else "recorded-with-tts-fallback"} " +
                     "voice=${settings.voice}/${settings.voiceLang} speed=${if (settings.ttsDefault) settings.ttsSpeed else settings.voiceSpeed} " +
                     "lang=${settings.ttsLang} cam=[${camMeta?.describe() ?: "n/a"}]"
             )

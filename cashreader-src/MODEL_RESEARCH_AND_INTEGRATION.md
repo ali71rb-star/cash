@@ -2,14 +2,9 @@
 
 Research reviewed on 16 December 2026.
 
-## Google Play Services OCR model (integrated as an alternate build variant)
+## Google Play Services OCR model (reviewed, not included in this package)
 
-The project has two mutually exclusive OCR build variants:
-
-- `universal`: `com.google.mlkit:text-recognition:16.0.1` — the bundled Latin OCR model, suitable for devices without Google Play Services.
-- `googlePlayServices`: `com.google.android.gms:play-services-mlkit-text-recognition:19.0.2` — the unbundled Latin OCR model managed by Google Play Services. The flavor manifest declares `com.google.mlkit.vision.DEPENDENCIES=ocr` so Play Services can download the model after installation.
-
-Both variants use the same `TextRecognition` API and the same scanner code. The Google Play Services variant needs working Google Play Services and internet access for the initial model download; recognition subsequently runs on-device. The bundled `universal` variant remains available for Huawei/non-GMS and other devices without Play Services.
+The Google Play Services-delivered Latin OCR package (`com.google.android.gms:play-services-mlkit-text-recognition`) was tested as an alternative in an earlier source archive. The user reported that variant did not work on the target device. It has therefore been removed from this source package. This package builds only the `universal` flavor, which uses the bundled Latin OCR model (`com.google.mlkit:text-recognition:16.0.1`) and does not need Google Play Services to deliver the OCR model.
 
 Important: this is Google's general Latin text-recognition model, not a Pakistani banknote or denomination model. It reads printed text such as `STATE BANK OF PAKISTAN`, denomination words and digits. Cash Reader still determines the amount by combining OCR with SBP reverse-landmark data, the existing local image-template fallback, and colour checks. Google ML Kit's built-in object detector was reviewed too: its coarse built-in categories are not a Pakistani-banknote class or denomination classifier, so it is not used as a money detector.
 
@@ -84,9 +79,13 @@ The `Currency_Recognition_RPi` project describes an offline MobileNetV2/TFLite m
 - Frame sampling adapts to CPU capacity and stream size. Centre autofocus and auto-exposure metering are requested at camera start; tap-to-focus remains available.
 - The existing gesture algorithm and gesture-application method are not changed.
 
-## Build variants
+## Build variant
 
-- `universalDebug` / `universalRelease`: bundled OCR for broad Android compatibility, including devices without Google Play Services.
-- `googlePlayServicesDebug` / `googlePlayServicesRelease`: unbundled OCR model managed by Google Play Services; requires Google Play Services and an initial model download.
+- `universalDebug` / `universalRelease`: the only included build variant; it uses bundled OCR for broad Android compatibility, including devices without Google Play Services.
 
 No hosted AI API is enabled and no camera image is sent to a third-party recognition server. The public models above were not imported unless their mobile format, denomination labels and preprocessing could be verified.
+
+
+## Build variant selected for this source package
+
+This package is Universal-only. It uses the bundled ML Kit Text Recognition dependency (`com.google.mlkit:text-recognition`) and does not include the Google Play Services-delivered OCR flavor. This avoids selecting the model delivery mode that failed on the reported device.
