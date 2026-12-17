@@ -1,7 +1,0 @@
-Cash Reader 1.3
-- Improved reverse-side scanning continuity during temporary OCR misses.
-- Added same-note visual confirmation fallback for OCR failures, with colour and multi-frame safeguards for new reverse-side detection.
-- Kept the five-second scan beep from being skipped while spoken announcements are active.
-- Added chipset-aware camera workload, supported-resolution fallback, and periodic low-load OCR discovery for different devices.
-- Added additional camera-binding and OCR diagnostics to the optional Error Log.
-- Gesture handling and gesture algorithms remain unchanged.
