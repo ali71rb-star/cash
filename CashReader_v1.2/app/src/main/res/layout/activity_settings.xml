@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Settings" android:textSize="28sp" android:textStyle="bold"
+            android:textColor="#1B5E20" android:layout_marginBottom="16dp" />
+
+        <LinearLayout android:id="@+id/builtinOptions"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Spinner android:id="@+id/voiceLangSpinner"
+                    android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" />
+                <Spinner android:id="@+id/voiceSpinner"
+                    android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" />
+            </LinearLayout>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Voice speed" android:textSize="18sp" android:textColor="#000000"
+                android:layout_marginTop="8dp" />
+            <Spinner android:id="@+id/voiceSpeedSpinner"
+                android:layout_width="match_parent" android:layout_height="56dp" />
+
+            <Button android:id="@+id/testCustomButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:textSize="17sp"
+                android:text="Test built-in voice" />
+        </LinearLayout>
+
+        <CheckBox android:id="@+id/autoFlashCheck"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="56dp" android:textSize="18sp"
+            android:text="Turn Flash On Automatically While Opening The App" />
+
+        <CheckBox android:id="@+id/calculateCheck"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="56dp" android:textSize="18sp"
+            android:text="Calculate Note With TTS" />
+
+        <CheckBox android:id="@+id/ttsDefaultCheck"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="56dp" android:textSize="18sp"
+            android:text="TTS is Default" />
+
+        <LinearLayout android:id="@+id/ttsOptions"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+
+            <Button android:id="@+id/selectTtsButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:textSize="17sp"
+                android:text="Select TTS" />
+
+            <Button android:id="@+id/languageButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:textSize="17sp"
+                android:visibility="gone"
+                android:text="Language: English" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="TTS speed" android:textSize="18sp" android:textColor="#000000"
+                android:layout_marginTop="8dp" />
+            <Spinner android:id="@+id/speedSpinner"
+                android:layout_width="match_parent" android:layout_height="56dp" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="TTS channel" android:textSize="18sp" android:textColor="#000000"
+                android:layout_marginTop="8dp" />
+            <Spinner android:id="@+id/channelSpinner"
+                android:layout_width="match_parent" android:layout_height="56dp" />
+
+            <Button android:id="@+id/testTtsButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:textSize="17sp"
+                android:text="Test TTS voice (100 rupees)" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="16dp">
+            <CheckBox android:id="@+id/autoUpdateCheck"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minHeight="60dp" android:textSize="17sp"
+                android:text="Startup Auto Update" />
+            <Button android:id="@+id/aboutButton"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minHeight="60dp" android:textSize="17sp"
+                android:text="About" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

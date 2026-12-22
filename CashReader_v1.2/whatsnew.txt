@@ -1,0 +1,7 @@
+Cash Reader 1.2
+- Removed the copy protection: the app no longer refuses to run ("This copy was changed...") and voices are plain mp3 files
+Cash Reader 1.1 (also included)
+- Front side of notes: serial number now recognises the front, and the large numeral is accepted at a normal holding distance
+- Rs 10 (olive) colour no longer mistaken for Rs 20 / Rs 5000
+- Device profiles for Samsung (all models), Tecno, Infinix, itel, Xiaomi/Redmi/POCO, Oppo/Realme/OnePlus, Vivo/iQOO, Huawei/Honor, ZTE, Nokia, Motorola and others
+- If a phone's camera stream cannot read any text, the app now also reads from the preview automatically
