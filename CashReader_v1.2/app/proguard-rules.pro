@@ -1,5 +1,0 @@
--dontwarn com.google.errorprone.annotations.**
--repackageclasses ''
--allowaccessmodification
--overloadaggressively
--renamesourcefileattribute SourceFile
