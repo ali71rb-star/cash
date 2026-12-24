@@ -1,0 +1,31 @@
+Cash Reader 1.5
+- Tutorial: the same "How to use Cash Reader" audio tutorial as before can now be downloaded and played inside the app (About > Tutorial) - the download method and the whole player were brought over from the 1.2 project exactly as they were
+- TTS language picker: only the language list shows now - the search box (and the keyboard) no longer appears
+- Error Log ticked: Tutorial, Check for Update and Contact Us hide themselves; only the log text with Copy, Share and Clear stays. Unticking brings the three buttons back
+- Flashlight in Automatic / Always mode: the Flashlight button now appears whenever the torch is off, so it can be switched on by hand, and hides while the torch is burning
+- Focus held steadier when the phone is not on a flat table (scanning on the lap or knee): the camera re-focuses twice as fast while a note is in view
+- Contact number corrected to 03477583735 in Contact Us and in Share (error log)
+- Scanning checked against the shared Rs 1000 log: both sides were read correctly, no change was needed
+
+Cash Reader 1.4
+- Punjabi language added (voices: Shoaib - male, Salma - female) in the same way as English and Urdu
+- Flashlight setting: Off / Automatic (on when light is low) / Always on; the Flashlight button always works by hand
+- Flashlight button no longer shows a message that stays on screen or pauses scanning; it only speaks
+- Beep only while a note is in front of the camera, and at once when a note appears
+- Front side of notes: serial number read more reliably (O/0, I/1 mix-ups), colour used when the big numeral is not read
+- Error Log Share opens the developer's WhatsApp chat with the log (shows "No error record" when empty)
+- Clear All Note Calculation button back on the main screen; Tutorial and Check for Update back in About
+
+Cash Reader 1.3
+- Rs 1000 (and other notes) with the flashlight: badly read numerals (1900, A000, 000) are now matched with the note colour
+- Notes are found again faster after moving away: automatic re-focus and exposure on the centre when a note appears, shorter exposure time to avoid blur
+- Same note needs less evidence to be announced again; evidence is no longer thrown away in dark rooms
+- Error Log: Contact Us and Startup Auto Update are hidden while Error Log is ticked; Clear now really leaves the log empty until a note is scanned
+
+Cash Reader 1.2
+- Removed the copy protection: the app no longer refuses to run ("This copy was changed...") and voices are plain mp3 files
+Cash Reader 1.1 (also included)
+- Front side of notes: serial number now recognises the front, and the large numeral is accepted at a normal holding distance
+- Rs 10 (olive) colour no longer mistaken for Rs 20 / Rs 5000
+- Device profiles for Samsung (all models), Tecno, Infinix, itel, Xiaomi/Redmi/POCO, Oppo/Realme/OnePlus, Vivo/iQOO, Huawei/Honor, ZTE, Nokia, Motorola and others
+- If a phone's camera stream cannot read any text, the app now also reads from the preview automatically
